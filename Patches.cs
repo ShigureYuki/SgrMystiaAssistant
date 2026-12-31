@@ -92,9 +92,9 @@ public partial class GuestsManagerPatch
 {
     [HarmonyPatch(typeof(GuestsManager), nameof(GuestsManager.LeaveFromDesk))]
     [HarmonyPostfix]
-    public static void LeaveFromDesk_Postfix(GuestsManager __instance, GuestGroupController toLeave)
+    public static void LeaveFromDesk_Postfix(GuestGroupController toLeave, bool __runOriginal)
     {
-        if (PluginManager.Activated)
+        if (__runOriginal && PluginManager.Activated)
         {
             FloatingTextHelper.RemoveFloatingTextOnGuest(toLeave);
         }
