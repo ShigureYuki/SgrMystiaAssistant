@@ -5,7 +5,7 @@
     <LangVersion>14</LangVersion>
     <AssemblyName>SgrMystiaAssistant</AssemblyName>
     <Product>SgrMystiaAssistant</Product>
-    <Version>1.0.1-rc.1</Version>
+    <Version>1.0.1-rc.2</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RestoreAdditionalProjectSources>
       https://api.nuget.org/v3/index.json;
@@ -29,16 +29,6 @@
     <Move SourceFiles="$(TargetPath)" DestinationFiles="$(RenamedAssemblyPath)$(TargetExt)" />
     <Message Text="Renamed $(TargetPath) to $(RenamedAssemblyPath)$(TargetExt)" Importance="High" />
   </Target>
-
-  <Target Name="CopyToExtraOutputPaths" Condition="'$(DeployToGame)' != 'false'" AfterTargets="Build" DependsOnTargets="RenameBuildOutput">
-    <ItemGroup>
-      <ExtraOutputPaths Include="D:\Touhou Mystia Izakaya v4.3.0\BepInEx\plugins" />
-    </ItemGroup>
-    <Copy SourceFiles="$(RenamedAssemblyPath)$(TargetExt)" DestinationFolder="@(ExtraOutputPaths)" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(TargetDir)$(AssemblyName).pdb" DestinationFolder="@(ExtraOutputPaths)" SkipUnchangedFiles="true" />
-    <Message Text="Copied $(RenamedAssemblyPath)$(TargetExt) to @(ExtraOutputPaths)" Importance="High" />
-  </Target>
-
 
   <ItemGroup>
     <ProjectReference Include="LogGenerator\LogGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />

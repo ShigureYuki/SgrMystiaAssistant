@@ -37,7 +37,6 @@ public static partial class NotifyOverlay
     private const float RemoveMoveDistance = 400f;
     private const float RemoveFadeTime = 1f;
 
-    private static float OutlineWidth = 0.06f;
     private static Color Color = Color.white;
 
     private static readonly List<EntryState> _entries = new();
